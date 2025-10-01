@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario Empresa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 90%;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #resultado {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Inventario Empresa</h2>
+    
+    <input type="text" id="codigo" placeholder="Código del producto">
+    <button onclick="buscar()">🔍 Buscar</button>
+
+    <input type="number" id="cantidad" placeholder="Cantidad a retirar">
+    <button onclick="retirar()">➖ Retirar Stock</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbyBGcOmSOgRgzd3EGKjE4KvJCq0PhDBoUwOZ45RBdvgKY2pZAnBrxxmWn-iS777xCGoGw/exec"; // 👈 tu URL de Apps Script
+
+    async function buscar() {
+      const codigo = document.getElementById("codigo").value;
+      if (!codigo) return alert("Ingresa un código");
+      const res = await fetch(`${API_URL}?codigo=${codigo}`);
+      const text = await res.text();
+      document.getElementById("resultado").innerText = text;
+    }
+
+    async function retirar() {
+      const codigo = document.getElementById("codigo").value;
+      const cantidad = document.getElementById("cantidad").value;
+      if (!codigo || !cantidad) return alert("Ingresa código y cantidad");
+      const res = await fetch(`${API_URL}?codigo=${codigo}&accion=retirar&cantidad=${cantidad}`);
+      const text = await res.text();
+      document.getElementById("resultado").innerText = text;
+    }
+  </script>
+</body>
+</html>
